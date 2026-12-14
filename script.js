@@ -461,7 +461,7 @@ function projectHTML(p) {
    La version Astro aura de vraies URL (/projects/slug).
    ========================================================= */
 
-const SITE = "Andy Chea — Product Designer";
+const SITE = "Andy Chea - Product Designer";
 
 function route() {
   // Accepte aussi les anciens liens du type #slug ou #/projects/slug

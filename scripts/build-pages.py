@@ -7,7 +7,7 @@ Usage (depuis la racine du dépôt) : python3 scripts/build-pages.py
 import html, os, re, shutil
 
 SITE_URL = "https://www.andychea.com"
-SITE = "Andy Chea — Product Designer"
+SITE = "Andy Chea - Product Designer"
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 template = open(os.path.join(root, "index.html"), encoding="utf-8").read()
