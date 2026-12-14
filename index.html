@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>/* Site en ligne : les chemins relatifs partent de la racine, même sur /projects/... */
+    if (/(^|\.)andychea\.com$|\.github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname)) document.write('<base href="/">');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <meta name="color-scheme" content="light">
@@ -16,7 +18,7 @@
   <div class="frame">
     <aside class="side">
       <header class="side__top">
-        <a href="#projects" class="name">Andy Chea</a>
+        <a href="/projects" class="name">Andy Chea</a>
         <span class="job">Product Designer</span>
       </header>
 
@@ -25,9 +27,9 @@
 
       <nav class="side__bottom" aria-label="Navigation principale">
         <div class="menu">
-          <a href="#about" data-nav="about">About</a>
-          <a href="#projects" data-nav="projects">Projects</a>
-          <a href="#sides" data-nav="sides">Sides</a>
+          <a href="/about" data-nav="about">About</a>
+          <a href="/projects" data-nav="projects">Projects</a>
+          <a href="/sides" data-nav="sides">Sides</a>
         </div>
         <div class="links">
           <a href="https://www.linkedin.com/in/ux-ui-design-expert/" target="_blank" rel="noopener">LinkedIn</a>

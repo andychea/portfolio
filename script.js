@@ -327,6 +327,17 @@ const panel = document.getElementById("panel");
 const content = document.getElementById("content");
 const navLinks = document.querySelectorAll("[data-nav]");
 
+/* URL propres (/projects/slug) sur le site en ligne ; ancres (#slug) dans l'aperçu */
+const PRETTY = /(^|\.)andychea\.com$|\.github\.io$|^localhost$|^127\.0\.0\.1$/.test(location.hostname);
+const SECTIONS = ["about", "projects", "sides"];
+const sectionOf = slug => sides.some(p => p.slug === slug) ? "sides" : "projects";
+const urlFor = key => !PRETTY ? `#${key}` : SECTIONS.includes(key) ? `/${key}` : `/${sectionOf(key)}/${key}`;
+function currentKey() {
+  const raw = location.hash.length > 1 || !PRETTY ? location.hash.replace(/^#\/?/, "") : location.pathname.replace(/index\.html$/, "");
+  const parts = raw.split("/").filter(Boolean);
+  return parts[parts.length - 1] || "projects";
+}
+
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 const listHTML = (section, label, items, activeSlug) => `
@@ -334,7 +345,7 @@ const listHTML = (section, label, items, activeSlug) => `
   <ul class="list">
     ${items.map(p => `
       <li>
-        <a href="#${p.slug}" class="${p.slug === activeSlug ? "is-active" : ""}">${esc(p.title)}</a>
+        <a href="${urlFor(p.slug)}" class="${p.slug === activeSlug ? "is-active" : ""}">${esc(p.title)}</a>
         <span>${p.year}</span>
       </li>`).join("")}
   </ul>`;
@@ -453,9 +464,9 @@ function projectHTML(p) {
 const SITE = "Andy Chea — Product Designer";
 
 function route() {
-  // Accepte aussi les anciens liens du type #/projects/slug
-  const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
-  const key = parts[parts.length - 1] || "projects";
+  // Accepte aussi les anciens liens du type #slug ou #/projects/slug
+  const key = currentKey();
+  if (PRETTY && location.hash.length > 1) history.replaceState(null, "", urlFor(key));
   let current = ["about", "projects", "sides"].includes(key) ? key : null;
   let slug = null;
   if (!current) {
@@ -478,6 +489,7 @@ function route() {
     item = items.find(p => p.slug === slug) || null;
     panel.innerHTML = listHTML(current, current === "projects" ? "Projects" : "Sides", items, item?.slug);
     if (item) title = `${item.title} — Andy Chea, Product Designer`;
+    else if (current === "sides") title = `Sides — ${SITE}`;
   }
 
   content.innerHTML = item ? projectHTML(item) : "";
@@ -575,6 +587,20 @@ function reveal(root) {
   });
 }
 
+navLinks.forEach(a => { a.href = urlFor(a.dataset.nav); });
+document.querySelectorAll(".name").forEach(a => { a.href = urlFor("projects"); });
+
+if (PRETTY) {
+  // Navigation sans rechargement : on intercepte les liens internes
+  document.addEventListener("click", e => {
+    const a = e.target.closest && e.target.closest("a[href^='/']");
+    if (!a || a.target || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    if (a.getAttribute("href") !== location.pathname) history.pushState(null, "", a.getAttribute("href"));
+    route();
+  });
+  window.addEventListener("popstate", route);
+}
 window.addEventListener("hashchange", route);
 route();
 
@@ -582,7 +608,7 @@ route();
 document.addEventListener("load", e => { if (e.target.tagName === "IMG") e.target.style.background = "none"; }, true);
 
 // Survol (desktop) ou toucher (mobile) d'un lien : on précharge le projet
-const warm = e => { const a = e.target.closest && e.target.closest("a[href^='#']"); if (a) preloadProject(a.getAttribute("href").slice(1)); };
+const warm = e => { const a = e.target.closest && e.target.closest("a[href^='#'], a[href^='/']"); if (a) preloadProject(a.getAttribute("href").split(/[#/]/).filter(Boolean).pop()); };
 document.addEventListener("pointerover", warm, { passive: true });
 document.addEventListener("touchstart", warm, { passive: true });
 // Une fois la page chargée et au calme : on précharge la première image de chaque projet
