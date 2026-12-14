@@ -1,0 +1,222 @@
+/* Police système : Helvetica Neue sur Mac/iOS, Helvetica ou Arial ailleurs (aucun fichier à charger) */
+:root {
+  --bg: #ffffff;
+  --ink: #000000;
+  --muted: rgba(30, 30, 30, .8);   /* texte secondaire : paragraphes, "Product Designer" */
+  --gutter: 16px;
+  --top: 13px;
+  --panel: 320px;            /* largeur commune : projets, sides, about */
+  --split: 51.2%;            /* début de la colonne de droite */
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --fs: 12px;
+  --weight: 400;             /* seule la graisse Roman (400) est fournie */
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Fond blanc partout, y compris pendant le rebond du scroll (Mac, iPhone) */
+html {
+  background: var(--bg);
+  color-scheme: light;
+}
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: var(--weight);
+  font-size: var(--fs);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+.frame { position: relative; min-height: 100vh; background: var(--bg); }
+
+.label { font-weight: inherit; font-size: var(--fs); margin-bottom: 9px; }
+
+/* ---------- Colonne gauche : fixe ---------- */
+.side {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--split);
+  padding: var(--top) var(--gutter);
+  z-index: 2;
+  pointer-events: none;      /* la molette agit sur la page, même au-dessus de la zone vide */
+}
+.side > * { pointer-events: auto; }
+
+.side__top { display: flex; gap: 14px; width: max-content; }
+.job { color: var(--muted); }
+
+.panel {
+  position: absolute;
+  top: 95px;
+  left: var(--gutter);
+  width: var(--panel);
+}
+
+/* Listes (projets, sides) */
+.list li {
+  display: flex;
+  justify-content: space-between;
+  padding: 1px 0;
+}
+.list li + li { margin-top: 4px; }  /* espacement entre les projets */
+/* Seul le titre est un lien : le surlignage ne s'applique qu'au texte */
+.list a { padding-right: 2px; }
+.list a:hover,
+.list a.is-active {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* About */
+.about__intro { margin-bottom: 26px; line-height: 1.1; }
+.about__intro p { max-width: var(--panel); }
+.xp li { display: flex; justify-content: space-between; gap: 12px; padding: 1px 0; white-space: nowrap; }
+.xp li + li { margin-top: 4px; }  /* même espacement que les projets */
+
+/* Barre du bas */
+.side__bottom {
+  position: absolute;
+  left: var(--gutter);
+  bottom: var(--top);
+  right: var(--gutter);
+  display: flex;
+  align-items: baseline;
+}
+.menu { display: flex; gap: 6px; margin-left: -2px; }
+.menu a { padding: 0 2px; }
+.menu a.is-active,
+.menu a:hover { background: var(--ink); color: var(--bg); }
+/* Calé à droite de la colonne gauche : même écart (gutter) que les bords du site */
+/* LinkedIn + Contact, calés à droite de la colonne */
+.links { display: flex; gap: 6px; margin-left: auto; margin-right: -2px; }
+.links a { padding: 0 2px; }
+.links a:hover { background: var(--ink); color: var(--bg); }
+
+/* ---------- Colonne droite : scrollable ---------- */
+.content {
+  margin-left: var(--split);
+  padding: var(--top) var(--gutter) 80px 0;   /* 80px en bas : la fin du projet reste visible au-dessus du Dock */
+  outline: none;
+}
+.content:empty { padding: 0; }
+
+/* Étude de cas (d'après la maquette Figma) */
+.content:has(.project) { padding-top: 20px; }
+.project {
+  font-size: var(--fs);
+  line-height: 1.17;          /* "normal" Helvetica Neue dans Figma */
+  color: var(--ink);
+}
+.project > * + * { margin-top: 32px; }
+.project .label { margin-bottom: 16px; }
+.project p { text-transform: none; color: var(--muted); }
+
+.project__head {
+  display: grid;
+  grid-template-columns: 362px auto;
+  column-gap: 63px;
+}
+.project__head p + p { margin-top: 14px; }
+.project__head p { white-space: pre-line; }
+.project__head .role-text { text-transform: uppercase; max-width: 138px; }
+
+.project img { display: block; width: 100%; height: auto; }
+.cover { object-fit: cover; background: #f0f0f0; }   /* proportions : celles de l'image */
+
+/* Section : titre, texte, visuels… espacés de 16px */
+.block { display: flex; flex-direction: column; gap: 16px; }
+.project .block > .label, .project .sub .label { margin-bottom: 0; }
+.block__text p + p { margin-top: 14px; }   /* ligne vide entre paragraphes */
+.sub { display: flex; flex-direction: column; gap: 16px; }
+
+/* Avant / après : l'un sous l'autre, pleine largeur (tous écrans) */
+.compare { display: flex; flex-direction: column; gap: 16px; }
+.compare figure { display: flex; flex-direction: column; gap: 8px; }
+.project .compare .browser, .browser-frame { width: 100%; }   /* captures brutes, sans arrondi ni ombre */
+.compare figcaption { text-transform: uppercase; text-align: center; }
+
+/* Emplacement d'image en attente d'export */
+.ph {
+  width: 100%;
+  background: #f0f0f0;
+  color: #999;
+  display: grid; place-items: center;
+  text-transform: uppercase;
+}
+
+/* Galerie : photos et captures sur aplat, 16px entre chaque */
+.gallery > * + * { margin-top: var(--gap, 16px); }
+.gallery:has(.row) > * + * { margin-top: 8px; }   /* grille d'illustrations : 8px */
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.photo { object-fit: cover; }
+.shot { aspect-ratio: 680 / 410; }       /* photos : proportions de l'image */
+.shot { display: grid; place-items: center; }
+.project .shot > * { width: 75.6%; }
+.project video { display: block; width: 100%; height: auto; }
+/* Vidéo ou capture sur aplat : le bloc épouse le visuel, avec 32px de marge tout autour */
+.project .shot--fit { aspect-ratio: auto; padding: 32px; }
+.project .shot--fit > * { width: 100%; }      /* 514 / 680 : capture centrée, 64px de marge */
+
+/* Apparition au scroll (classes ajoutées par script.js) */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .9s cubic-bezier(.2, .7, .2, 1), transform .9s cubic-bezier(.2, .7, .2, 1);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* Projet sans contenu */
+.content:has(.soon) { padding-bottom: 0; }
+.soon {
+  height: 100vh;
+  margin-top: calc(-1 * var(--top));
+  display: grid;
+  place-items: center;
+  animation: fade .35s ease both;
+}
+
+/* ---------- Animations (coupées si l'utilisateur le demande) ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+.panel > * { animation: fade .35s ease both; }
+.project > * { animation: rise .5s cubic-bezier(.2,.7,.2,1) both; }
+.project > *:nth-child(2) { animation-delay: .06s; }
+.project > *:nth-child(3) { animation-delay: .12s; }
+.project > *:nth-child(4) { animation-delay: .18s; }
+.project > *:nth-child(n+5) { animation-delay: .24s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .panel > *, .project > *, .soon { animation: none; }
+}
+
+/* ---------- Mobile : tout s'empile ---------- */
+@media (max-width: 800px) {
+  .side { position: static; width: auto; pointer-events: auto; display: flex; flex-direction: column; gap: 40px; }
+  .panel, .panel.is-about { position: static; width: auto; }
+  .about__intro p { max-width: none; }   /* intro sur toute la largeur */
+  /* Menu + Contact fixés en bas de l'écran */
+  .side__bottom {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    background: var(--bg);
+    padding: 12px var(--gutter) calc(12px + env(safe-area-inset-bottom));
+    justify-content: space-between;
+  }
+  .contact { position: static; }
+  .side { padding-bottom: 0; }
+  .content, .content:has(.project) { margin-left: 0; padding: 40px var(--gutter) 16px; }   /* 40px sous la liste, 16px au-dessus du menu */
+  .frame { padding-bottom: calc(var(--menu-h, 41px) + env(safe-area-inset-bottom)); }   /* place pour le menu fixe */
+  .project__head { grid-template-columns: 1fr; }
+  .project__head > div + div { margin-top: 24px; }
+  .project__head .role-text { max-width: none; }   /* rôle sur une seule ligne */
+  .soon { height: 40vh; margin-top: 0; }
+}
