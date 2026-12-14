@@ -43,12 +43,12 @@ def write(rel_dir, content):
 for folder in ("about", "projects", "sides"):
     shutil.rmtree(os.path.join(root, folder), ignore_errors=True)
 
-write("about", page("/about", f"About — {SITE}", "About Andy Chea, product designer: background and experiences."))
+write("about", page("/about", SITE, "About Andy Chea, product designer: background and experiences."))
 write("projects", page("/projects", SITE, "Selected product design projects by Andy Chea."))
-write("sides", page("/sides", f"Sides — {SITE}", "Side projects by Andy Chea: illustration, 3D, posters and data visualisation."))
+write("sides", page("/sides", SITE, "Side projects by Andy Chea: illustration, 3D, posters and data visualisation."))
 for section, items in (("projects", projects), ("sides", sides)):
     for slug, title in items:
-        write(f"{section}/{slug}", page(f"/{section}/{slug}", f"{title} — Andy Chea, Product Designer",
+        write(f"{section}/{slug}", page(f"/{section}/{slug}", SITE,
                                         f"{title}: a project by Andy Chea, product designer."))
 
 # Adresse inconnue : GitHub Pages sert 404.html, le script affiche alors la liste des projets

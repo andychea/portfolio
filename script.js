@@ -478,18 +478,15 @@ function route() {
 
   panel.classList.toggle("is-about", current === "about");
 
-  let title = SITE;
+  const title = SITE;   // même titre d'onglet sur toutes les pages
   let item = null;
 
   if (current === "about") {
     panel.innerHTML = aboutHTML();
-    title = `About — ${SITE}`;
   } else {
     const items = current === "projects" ? projects : sides;
     item = items.find(p => p.slug === slug) || null;
     panel.innerHTML = listHTML(current, current === "projects" ? "Projects" : "Sides", items, item?.slug);
-    if (item) title = `${item.title} — Andy Chea, Product Designer`;
-    else if (current === "sides") title = `Sides — ${SITE}`;
   }
 
   content.innerHTML = item ? projectHTML(item) : "";
