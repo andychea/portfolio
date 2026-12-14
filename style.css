@@ -32,6 +32,9 @@ body {
 }
 
 a { color: inherit; text-decoration: none; }
+/* Surlignage noir des liens : apparition en fondu */
+.list a, .menu a, .links a { transition: background-color .25s ease, color .25s ease; }
+@media (prefers-reduced-motion: reduce) { .list a, .menu a, .links a { transition: none; } }
 ul { list-style: none; }
 
 .frame { position: relative; min-height: 100vh; background: var(--bg); }
